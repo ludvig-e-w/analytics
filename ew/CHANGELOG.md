@@ -1,5 +1,11 @@
 # E&W Analytics changelog
 
+## 2026-12-09: EW Consent loads E&W Analytics
+
+- EW Consent can now load E&W Analytics itself on every visit (owner choice:
+  cookie-free, count everyone), so a client site needs one snippet. Built in
+  ew-consent PR #1; the guide in `ew/README.md` explains both setups.
+
 ## 2026-12-09: Live on Railway
 
 - Deployed to Railway (owner choice) at https://analytics.e-w.dev with

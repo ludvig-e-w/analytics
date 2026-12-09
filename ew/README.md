@@ -99,14 +99,17 @@ Railway project `ew-analytics` in the ludvig-e-w workspace, three services:
 ## Connect it to EW Consent
 
 E&W Analytics sets no cookies and stores no personal data, so it does not need
-cookie consent in the way Google Analytics and Meta Pixel do. Two ways to run it
-next to EW Consent:
+cookie consent in the way Google Analytics and Meta Pixel do.
 
-1. **Works today, no change to EW Consent:** paste the E&W Analytics snippet in
-   the head next to the EW Consent snippet. It always counts visits. List it in
-   the site's privacy policy as cookie-free statistics. Recommended.
-2. **Built into EW Consent (not built yet):** EW Consent gets an "E&W Analytics"
-   option per site, next to GA4 and Meta Pixel, and loads the script itself.
-   The designer then pastes only the EW Consent snippet. The open choice is
-   whether it then counts every visitor (cookie-free) or only visitors who
-   accept statistics.
+1. **Built into EW Consent (recommended once released):** in EW Consent, open
+   the site, go to **Website → E&W Analytics snippet** and paste the snippet
+   from this app. The EW Consent embed then loads it on every visit, so the
+   site needs only the EW Consent snippet. Remove any separate E&W Analytics
+   snippet so visits are not counted twice. Built in
+   [ew-consent PR #1](https://github.com/ludvig-e-w/ew-consent/pull/1).
+2. **Without EW Consent:** paste the E&W Analytics snippet in the site head. It
+   always counts visits.
+
+Either way, list it in the site's privacy policy as cookie-free statistics. A
+site with a Content Security Policy must allow `https://analytics.e-w.dev` in
+`script-src` and `connect-src`.
