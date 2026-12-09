@@ -152,7 +152,7 @@ defmodule PlausibleWeb.Live.Installation.Instructions do
         name="snippet"
         rows={@rows}
         readonly
-        class="block w-full resize-none border-0 bg-transparent px-3 py-3 text-[0.8rem] leading-4.5 font-mono text-gray-800 dark:text-gray-300 selection:bg-gray-200/80 dark:selection:bg-gray-700 focus:outline-none focus:ring-0"
+        class="block w-full resize-none border-0 bg-transparent pl-3 pr-24 py-3 text-[0.8rem] leading-4.5 font-mono text-gray-800 dark:text-gray-300 selection:bg-gray-200/80 dark:selection:bg-gray-700 focus:outline-none focus:ring-0"
       ><%= @text %></textarea>
 
       <.button
@@ -175,7 +175,7 @@ defmodule PlausibleWeb.Live.Installation.Instructions do
 
   defp render_snippet(tracker_script_configuration) do
     """
-    <!-- Privacy-friendly analytics by Plausible -->
+    <!-- Cookie-free analytics by E&W Analytics -->
     <script async src="#{tracker_url(tracker_script_configuration)}"></script>
     <script>
       window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};

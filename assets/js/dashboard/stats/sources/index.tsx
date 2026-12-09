@@ -37,7 +37,7 @@ import {
   SearchTermsSuccessResponse
 } from './fetch-search-terms'
 
-const BAR_COLOR = 'bg-blue-50 group-hover/row:bg-blue-100'
+const BAR_COLOR = 'bg-indigo-50 group-hover/row:bg-indigo-100'
 const MAX_DIMENSION_LENGTH = 70
 const SEARCH_TERMS_KEY = 'searchTerms'
 export const DIRECT_NONE = 'Direct / None'

@@ -17,7 +17,7 @@ defmodule PlausibleWeb.Email do
     priority_email()
     |> to(user)
     |> tag("activation-email")
-    |> subject("#{code} is your Plausible email verification code")
+    |> subject("#{code} is your #{Plausible.product_name()} email verification code")
     |> render("activation_email.html", user: user, code: code)
   end
 
@@ -72,7 +72,7 @@ defmodule PlausibleWeb.Email do
     priority_email(%{layout: nil})
     |> to(email)
     |> tag("password-reset-email")
-    |> subject("Plausible password reset")
+    |> subject("#{Plausible.product_name()} password reset")
     |> render("password_reset_email.html", reset_link: reset_link)
   end
 
@@ -80,7 +80,7 @@ defmodule PlausibleWeb.Email do
     priority_email()
     |> to(user)
     |> tag("two-factor-enabled-email")
-    |> subject("Plausible Two-Factor Authentication enabled")
+    |> subject("#{Plausible.product_name()} two-factor authentication enabled")
     |> render("two_factor_enabled_email.html", user: user)
   end
 
@@ -88,7 +88,7 @@ defmodule PlausibleWeb.Email do
     priority_email()
     |> to(user)
     |> tag("two-factor-disabled-email")
-    |> subject("Plausible Two-Factor Authentication disabled")
+    |> subject("#{Plausible.product_name()} two-factor authentication disabled")
     |> render("two_factor_disabled_email.html", user: user)
   end
 

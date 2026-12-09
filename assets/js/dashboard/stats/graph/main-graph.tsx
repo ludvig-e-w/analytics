@@ -714,7 +714,7 @@ const MainGraphTooltip = ({
         <div className="flex justify-between items-center rounded-sm">
           <div
             data-testid="metric-label"
-            className="font-semibold mr-4 text-xs uppercase whitespace-nowrap"
+            className="font-semibold mr-4 text-xs whitespace-nowrap"
           >
             {metricLabel}
           </div>
@@ -966,25 +966,25 @@ const paletteByTheme = {
   [UIMode.dark]: {
     primaryGradient: {
       id: 'primary-gradient',
-      stopTop: { color: '#4f46e5', opacity: 0.15 },
-      stopBottom: { color: '#4f46e5', opacity: 0 }
+      stopTop: { color: '#0070eb', opacity: 0.15 },
+      stopBottom: { color: '#0070eb', opacity: 0 }
     },
     secondaryGradient: {
       id: 'secondary-gradient',
-      stopTop: { color: '#4f46e5', opacity: 0.05 },
-      stopBottom: { color: '#4f46e5', opacity: 0 }
+      stopTop: { color: '#0070eb', opacity: 0.05 },
+      stopBottom: { color: '#0070eb', opacity: 0 }
     }
   },
   [UIMode.light]: {
     primaryGradient: {
       id: 'primary-gradient',
-      stopTop: { color: '#4f46e5', opacity: 0.15 },
-      stopBottom: { color: '#4f46e5', opacity: 0 }
+      stopTop: { color: '#0070eb', opacity: 0.15 },
+      stopBottom: { color: '#0070eb', opacity: 0 }
     },
     secondaryGradient: {
       id: 'secondary-gradient',
-      stopTop: { color: '#4f46e5', opacity: 0.05 },
-      stopBottom: { color: '#4f46e5', opacity: 0 }
+      stopTop: { color: '#0070eb', opacity: 0.05 },
+      stopBottom: { color: '#0070eb', opacity: 0 }
     }
   }
 }

@@ -135,8 +135,9 @@ export function WorldMapSvg({
 }
 
 const colorScales = {
-  [UIMode.dark]: ['#2a276d', '#6366f1'], // custom color between indigo-900 and indigo-950, indigo-500
-  [UIMode.light]: ['#e0e7ff', '#818cf8'] // indigo-100, indigo-400
+  // E&W blue: a faint tint for few visitors up to the full accent for the most.
+  [UIMode.dark]: ['#173152', '#4d9cff'],
+  [UIMode.light]: ['#dcebff', '#4d9cff']
 }
 
 const countryElementClass = 'country'

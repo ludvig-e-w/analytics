@@ -3,22 +3,22 @@ defmodule PlausibleWeb.Components.Layout do
 
   use Phoenix.Component
 
-  attr :class, :string, default: "w-24 sm:w-28"
+  attr :class, :string, default: ""
 
+  # E&W wordmark: the agency at full strength, the app at half, as in the
+  # other E&W apps. Plausible's name and logo are their trademarks, so the
+  # self-hosted build never shows them as its own brand.
   def logo(assigns) do
     ~H"""
-    <img
-      src={logo_path("logo_dark.svg")}
-      class={[@class, "hidden dark:inline"]}
-      alt="Plausible logo"
-      loading="lazy"
-    />
-    <img
-      src={logo_path("logo_light.svg")}
-      class={[@class, "inline dark:hidden"]}
-      alt="Plausible logo"
-      loading="lazy"
-    />
+    <span
+      class={[
+        "inline-flex items-center gap-[0.18em] whitespace-nowrap text-[1.05rem] font-medium leading-none tracking-[-0.05em] text-gray-900 dark:text-gray-50",
+        @class
+      ]}
+      aria-label="E&W Analytics"
+    >
+      <span>E&amp;W</span><span class="opacity-50">Analytics</span>
+    </span>
     """
   end
 

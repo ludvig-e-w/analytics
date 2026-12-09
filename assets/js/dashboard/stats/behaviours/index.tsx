@@ -49,7 +49,7 @@ import { QueryApiResponse } from '../../api'
 import { DEFAULT_METRIC_COLUMN_WIDTH } from '../reports/index-breakdown'
 import { Metric } from '../metrics'
 
-export const BEHAVIOURS_BAR_COLOR = 'bg-red-50 group-hover/row:bg-red-100'
+export const BEHAVIOURS_BAR_COLOR = 'bg-indigo-50 group-hover/row:bg-indigo-100'
 export const BEHAVIOURS_METRIC_COLUMN_WIDTH = `${DEFAULT_METRIC_COLUMN_WIDTH} md:w-22 md:min-w-22`
 export const BEHAVIOURS_METRICS_HIDDEN_ON_MOBILE: Metric[] = [
   'events',
@@ -471,13 +471,7 @@ function Behaviours({
   function featureUnavailable(): ReactNode {
     return (
       <div className="flex-1 flex flex-col items-center justify-center font-medium text-gray-500 dark:text-gray-400">
-        <span>This report is available in Plausible Cloud</span>
-        <a
-          className="flex items-center gap-x-1.5 mt-4 button px-2 sm:px-4"
-          href="https://plausible.io"
-        >
-          Learn more
-        </a>
+        <span>This report is not included in E&amp;W Analytics</span>
       </div>
     )
   }

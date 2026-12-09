@@ -33,7 +33,7 @@ const TabButtonText = ({
 }) => (
   <span
     className={classNames(
-      'truncate text-left text-xs font-semibold uppercase',
+      'truncate text-left text-[13px] font-medium',
       {
         'text-gray-500 dark:text-gray-400 group-hover/tab:text-gray-800 dark:group-hover/tab:text-gray-200 cursor-pointer':
           !active,

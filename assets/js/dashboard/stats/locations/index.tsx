@@ -43,7 +43,7 @@ export type LocationsReportKey =
   | BreakdownReportKey.regions
   | BreakdownReportKey.cities
 
-const BAR_COLOR = 'bg-orange-50 group-hover/row:bg-orange-100'
+const BAR_COLOR = 'bg-indigo-50 group-hover/row:bg-indigo-100'
 
 const initTab = (storedTab: string | null): TabKey => {
   switch (storedTab) {

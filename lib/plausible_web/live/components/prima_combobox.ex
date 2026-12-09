@@ -94,7 +94,7 @@ defmodule PlausibleWeb.Live.Components.PrimaCombobox do
 
               <div
                 :if={opts[:title]}
-                class="px-4 py-2.5 truncate text-xs uppercase font-medium text-gray-500 dark:text-gray-400"
+                class="px-4 py-2.5 truncate text-xs font-medium text-gray-500 dark:text-gray-400"
               >
                 {opts[:title]}
               </div>

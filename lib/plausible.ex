@@ -76,7 +76,8 @@ defmodule Plausible do
     if ee?() do
       "Plausible Analytics"
     else
-      "Plausible CE"
+      # E&W self-hosted build: our own product name (Plausible is a trademark).
+      "E&W Analytics"
     end
   end
 end

@@ -37,7 +37,7 @@ import {
 } from '../../components/popover'
 import { pagesDetailsTitle } from './details'
 
-const BAR_COLOR = 'bg-orange-50 group-hover/row:bg-orange-100'
+const BAR_COLOR = 'bg-indigo-50 group-hover/row:bg-indigo-100'
 const MAX_DIMENSION_LENGTH = 70
 
 type BreakdownMode = 'path' | 'hostname'

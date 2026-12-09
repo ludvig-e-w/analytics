@@ -87,7 +87,7 @@ const items = {
     rowIcon: 'shrink-0 self-start h-lh',
     description: 'font-normal text-xs text-gray-500 dark:text-gray-400',
     sectionTitle:
-      'px-3 py-2 text-xs font-medium uppercase whitespace-nowrap text-gray-500 dark:text-gray-400',
+      'px-3 py-2 text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400',
     /** Full-width row that holds a leading icon and a `label` span. */
     iconRow: classNames(navigationLink, hoverLink, 'gap-x-2 w-full text-left'),
     selectedOption: classNames(

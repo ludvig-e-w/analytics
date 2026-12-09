@@ -200,7 +200,7 @@ defmodule PlausibleWeb.Components.Generic do
           target="_blank"
           class="flex"
         >
-          <Heroicons.information_circle class="text-gray-400 dark:text-indigo-400 size-4.5 hover:text-indigo-500 dark:hover:text-indigo-300" />
+          <Heroicons.information_circle class="text-gray-400 dark:text-gray-500 size-4.5 hover:text-indigo-500 dark:hover:text-indigo-300" />
         </a>
       </.tooltip>
     </div>

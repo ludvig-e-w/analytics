@@ -123,7 +123,7 @@ export default function TopStats({
     const [statDisplayName, statExtraName] = stat.name.split(/(\(.+\))/g)
 
     const statDisplayNameClass = classNames(
-      'text-xs font-semibold uppercase whitespace-nowrap flex w-fit',
+      'text-xs font-semibold whitespace-nowrap flex w-fit',
       {
         'text-gray-900 dark:text-gray-100': isSelected,
         'text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-gray-100':
@@ -151,9 +151,10 @@ export default function TopStats({
       'lg:flex-1 px-4 w-1/2 my-2 lg:w-auto group select-none',
       {
         'cursor-pointer': stat.graphable,
-        'lg:border-l border-gray-200 dark:border-gray-750': index > 0,
+        'lg:border-l': index > 0,
         'border-r lg:border-r-0': index % 2 === 0
-      }
+      },
+      'border-gray-200 dark:border-gray-750'
     )
     return (
       <Tooltip

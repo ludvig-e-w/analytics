@@ -12,7 +12,7 @@ defmodule PlausibleWeb.Team.Notice do
     ~H"""
     <aside class="mt-4 mb-4">
       <.notice
-        title="A Better Way of Inviting People to Your Team"
+        title="A better way of inviting people to your team"
         class="shadow-md dark:shadow-none mt-4"
       >
         <p>
@@ -32,7 +32,7 @@ defmodule PlausibleWeb.Team.Notice do
     ~H"""
     <aside class="mt-4 mb-4">
       <.notice
-        title="A Better Way of Inviting People to a Team"
+        title="A better way of inviting people to a team"
         class="shadow-md dark:shadow-none mt-4"
       >
         <p>

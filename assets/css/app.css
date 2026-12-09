@@ -4,6 +4,7 @@
 @import './loader.css' layer(components);
 @import './tooltip.css' layer(components);
 @import './flatpickr-colors.css' layer(components);
+@import './ew-theme.css';
 
 @plugin "@tailwindcss/forms";
 
@@ -270,14 +271,15 @@
   --color-gray-950: var(--color-zinc-950);
 
   /* Custom gray shades from config (override some zinc values) */
-  --color-gray-75: rgb(247 247 248);
-  --color-gray-150: rgb(236 236 238);
-  --color-gray-750: rgb(50 50 54);
-  --color-gray-825: rgb(35 35 38);
-  --color-gray-850: rgb(34 34 38);
+  /* E&W: neutral steps between the zinc values in ew-theme.css */
+  --color-gray-75: #f4f4f4;
+  --color-gray-150: #eeeeee;
+  --color-gray-750: #2a2a2a;
+  --color-gray-825: #1e1e1e;
+  --color-gray-850: #1c1c1c;
 
-  /* Custom indigo shades */
-  --color-indigo-150: rgb(212 220 255);
+  /* Custom indigo shades (E&W blue) */
+  --color-indigo-150: #cbe1ff;
 
   /* Set v3 default ring behavior */
   --default-ring-width: 2px;

@@ -28,7 +28,7 @@ import { defaultGetFilterInfo, getScreenFilterInfo } from '../breakdowns'
 import { DashboardState } from '../../dashboard-state'
 import { BrowserIcon, OsIcon, ScreenSizeIcon } from './icons'
 
-const BAR_COLOR = 'bg-green-50 group-hover/row:bg-green-100'
+const BAR_COLOR = 'bg-indigo-50 group-hover/row:bg-indigo-100'
 
 export function Devices() {
   const { dashboardState } = useDashboardStateContext()

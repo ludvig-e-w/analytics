@@ -1,0 +1,207 @@
+/*
+ * E&W Analytics theme.
+ *
+ * The look of E&W's mini apps and Figma plugins (Squeeze, slides): soft neutral
+ * greys, Inter, pill buttons in ink (light) or white (dark), hairlines instead of
+ * borders, and the house blue #0070EB only for data and links.
+ *
+ * Everything lives in this one file so upstream Plausible CE updates merge with
+ * almost no conflicts. Tailwind v4 colours are CSS variables, so remapping the
+ * zinc (gray) and indigo scales restyles every template and React component.
+ * Rules use `:root .x` so they outrank the same component class in app.css.
+ */
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/images/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/images/fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme {
+  --font-sans: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont,
+    system-ui, sans-serif;
+
+  /* Neutral greys (gray maps to zinc in app.css). Light uses the low end,
+     dark the high end: page #121212, cards #191919, controls #262626. */
+  --color-zinc-50: #f7f7f7;
+  --color-zinc-100: #f1f1f1;
+  --color-zinc-200: #eaeaea;
+  --color-zinc-300: #dedede;
+  --color-zinc-400: #a3a3a3;
+  --color-zinc-500: #737373;
+  --color-zinc-600: #525252;
+  --color-zinc-700: #333333;
+  --color-zinc-800: #222222;
+  --color-zinc-900: #191919;
+  --color-zinc-950: #121212;
+
+  /* Accent: the house blue. Used for the graph, links, focus and selection. */
+  --color-indigo-50: #eef5ff;
+  --color-indigo-100: #dcebff;
+  --color-indigo-200: #b9d7ff;
+  --color-indigo-300: #8bbdff;
+  --color-indigo-400: #4d9cff;
+  --color-indigo-500: #0070eb;
+  --color-indigo-600: #0064d2;
+  --color-indigo-700: #0052ad;
+  /* The deep end stays near-neutral so dark-mode notices never turn navy. */
+  --color-indigo-800: #2e3238;
+  --color-indigo-900: #23262b;
+  --color-indigo-950: #191b1e;
+
+  /* Soft corners: fields 10px, cards 16px. */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Ring-style shadows from the mini app tokens instead of heavy drops. */
+  --shadow-xs: 0 0 1px rgba(40, 40, 40, 0.24), 0 0.66px 2px rgba(40, 40, 40, 0.16);
+  --shadow-sm: 0 0 0 1px rgba(40, 40, 40, 0.05), 0 1px 2px rgba(40, 40, 40, 0.06);
+  --shadow: 0 0 0 1px rgba(40, 40, 40, 0.05), 0 1px 3px rgba(40, 40, 40, 0.08);
+  --shadow-md: 0 0 0 1px rgba(40, 40, 40, 0.04), 0 4px 16px rgba(40, 40, 40, 0.08);
+  --shadow-lg: 0 0 1px rgba(40, 40, 40, 0.06), 0 1px 2px rgba(40, 40, 40, 0.06),
+    0 12px 36px rgba(40, 40, 40, 0.12), 0 0 0 1px rgba(40, 40, 40, 0.04);
+  --shadow-xl: var(--shadow-lg);
+  --shadow-2xl: 0 0 1px rgba(40, 40, 40, 0.06), 0 24px 64px rgba(40, 40, 40, 0.18),
+    0 0 0 1px rgba(40, 40, 40, 0.04);
+
+  --ew-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  body {
+    font-weight: 450;
+  }
+
+  /* Dark shadows: drop shadows vanish on #121212, a faint ring reads instead. */
+  .dark {
+    --shadow-xs: 0 0 0 1px rgba(253, 253, 253, 0.06);
+    --shadow-sm: 0 0 0 1px rgba(253, 253, 253, 0.06);
+    --shadow: 0 0 0 1px rgba(253, 253, 253, 0.06);
+    --shadow-md: 0 0 0 1px rgba(253, 253, 253, 0.07), 0 8px 24px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 0 0 1px rgba(253, 253, 253, 0.08), 0 12px 32px rgba(0, 0, 0, 0.55);
+    --shadow-xl: var(--shadow-lg);
+    --shadow-2xl: var(--shadow-lg);
+  }
+
+  :root h1,
+  :root h2,
+  :root h3 {
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer components {
+  /* Pill controls, like the plugins. */
+  :root .btn-base {
+    border-radius: 9999px;
+    transition:
+      background-color 160ms var(--ew-ease),
+      border-color 160ms var(--ew-ease),
+      color 160ms var(--ew-ease),
+      box-shadow 160ms var(--ew-ease);
+  }
+
+  :root .btn-base:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  /* One primary action: ink in light, white in dark. */
+  :root .btn-theme-primary,
+  :root .button {
+    border-color: #0a0a0a;
+    background-color: #0a0a0a;
+    color: #fff;
+  }
+
+  :root .btn-theme-primary:hover:not(:disabled),
+  :root .button:hover:not([disabled]) {
+    border-color: #262626;
+    background-color: #262626;
+  }
+
+  :root .btn-theme-primary:disabled {
+    border-color: transparent;
+    background-color: rgba(10, 10, 10, 0.25);
+  }
+
+  :root.dark .btn-theme-primary,
+  :root.dark .button {
+    border-color: #fdfdfd;
+    background-color: #fdfdfd;
+    color: #0a0a0a;
+  }
+
+  :root.dark .btn-theme-primary:hover:not(:disabled),
+  :root.dark .button:hover:not([disabled]) {
+    border-color: #e6e6e6;
+    background-color: #e6e6e6;
+  }
+
+  :root.dark .btn-theme-primary:disabled {
+    border-color: transparent;
+    background-color: rgba(253, 253, 253, 0.15);
+    color: rgba(253, 253, 253, 0.35);
+  }
+
+  :root .button {
+    border-radius: 9999px;
+  }
+
+  /* Secondary: a soft filled pill with a white "selected" feel, no hard border. */
+  :root .btn-theme-secondary {
+    border-color: transparent;
+    background-color: #fff;
+    box-shadow: var(--shadow-xs);
+  }
+
+  :root .btn-theme-secondary:hover:not(:disabled) {
+    background-color: #fafafa;
+  }
+
+  :root.dark .btn-theme-secondary {
+    background-color: rgba(253, 253, 253, 0.08);
+    box-shadow: none;
+  }
+
+  :root.dark .btn-theme-secondary:hover:not(:disabled) {
+    background-color: rgba(253, 253, 253, 0.12);
+  }
+
+  /* Fields: 10px corners, soft fill in dark, calm focus ring. */
+  :root .input-base {
+    border-radius: 10px;
+  }
+
+  :root.dark .input-base:not([readonly]) {
+    background-color: rgba(253, 253, 253, 0.06);
+    border-color: rgba(253, 253, 253, 0.08);
+  }
+
+  :root .tooltip {
+    border-radius: 10px;
+  }
+}
