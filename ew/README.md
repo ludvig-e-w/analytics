@@ -52,19 +52,42 @@ Set `DISABLE_REGISTRATION=false` locally to create the first account at
 `/register`. Stop with `docker compose -f ew/compose.yml down` (add `-v` only to
 wipe all local data).
 
-## Production
+## Production: Railway
 
-One small server with Docker runs it all (2 vCPU, 4 GB RAM is plenty for our
-client sites). The same `compose.yml` is used, with:
+Live at **https://analytics.e-w.dev** (owner decision 2026-12-09: Railway).
+Railway project `ew-analytics` in the ludvig-e-w workspace, three services:
 
-- `BASE_URL=https://<analytics domain>` and a reverse proxy with HTTPS in front
-  of port 8000 (Caddy is the simplest).
-- `DISABLE_REGISTRATION=invite_only`: we create the E&W account, then invite
-  each client to their own site with view access.
-- `SMTP_*` filled with Resend's SMTP details so invites and password resets send.
-- Backups: Postgres (accounts, sites) and the ClickHouse volume (the stats).
-- Updates: merge upstream `plausible/analytics` into the fork, rebuild, restart.
-  The E&W files above are the only places conflicts can appear.
+| Service | Source | Volume |
+| --- | --- | --- |
+| `postgres` | image `postgres:16-alpine` | `/var/lib/postgresql/data` |
+| `clickhouse` | image `clickhouse/clickhouse-server:24.12-alpine` | `/var/lib/clickhouse` |
+| `app` | this repo, built from `ew/railway.Dockerfile` | `/var/lib/plausible` |
+
+- DNS: `analytics` CNAME and `_railway-verify.analytics` TXT on `e-w.dev`
+  (Vercel DNS, team "Ludvig's projects").
+- App variables: `BASE_URL`, `SECRET_KEY_BASE`, `TOTP_VAULT_KEY`, `DATABASE_URL`,
+  `CLICKHOUSE_DATABASE_URL` (private `*.railway.internal` hosts),
+  `DISABLE_REGISTRATION=invite_only`, `RAILWAY_DOCKERFILE_PATH`,
+  `RAILWAY_RUN_UID=0` (the volume is root-owned), mail settings. Start command
+  creates and migrates the databases, then runs. Health check
+  `/api/system/health/ready`.
+- Admin account: ludvig@ew.studio; the password is in this Mac's keychain, item
+  `ew-analytics-admin`. Clients are invited per site (Site settings, People).
+- Email: Resend SMTP (`SMTP_HOST_ADDR=smtp.resend.com`, port 465, user
+  `resend`, password = a Resend API key), sender `info@ew.studio`.
+- Deploy a new version: commit, push, then
+  `RAILWAY_TOKEN=<project token> railway up --service app --detach`.
+  The project token lives in `~/.t3/userdata/secrets/files/` on the Mac mini.
+- `ew/railway.Dockerfile` is the upstream `Dockerfile` without its `VOLUME`
+  line (Railway rejects it). After merging upstream, run
+  `ew/sync-railway-dockerfile.sh`.
+- Backups: Railway volume backups for `postgres` (accounts, sites) and
+  `clickhouse` (the stats).
+- Updates: merge upstream `plausible/analytics` into the fork, rebuild, deploy.
+  The E&W files above are the only places conflicts can appear. Push before
+  each deploy so the public source matches what runs (AGPL).
+
+`ew/compose.yml` runs the same stack on any Docker server if we ever move.
 
 ## Add it to a client site
 

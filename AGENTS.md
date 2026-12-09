@@ -12,6 +12,7 @@ first: it lists every E&W change, the license rules and how to run it.
 - Put style changes in `assets/css/ew-theme.css` before touching upstream files,
   so upstream updates keep merging. Record E&W changes in `ew/CHANGELOG.md`, not
   the upstream `CHANGELOG.md`.
-- Status: dev project, not live and not shared with clients yet. Commit to
-  `master` directly. Run locally with Docker (`ew/README.md`); no Elixir install
-  is needed.
+- Status: running at https://analytics.e-w.dev on Railway, not shared with
+  clients yet, so commit to `master` directly. Once clients use it, switch to
+  branches and PRs. Deploy steps are in `ew/README.md`. Run locally with Docker;
+  no Elixir install is needed.

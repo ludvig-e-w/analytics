@@ -1,5 +1,14 @@
 # E&W Analytics changelog
 
+## 2026-12-09: Live on Railway
+
+- Deployed to Railway (owner choice) at https://analytics.e-w.dev with
+  Postgres, ClickHouse and the app as three services with volumes; DNS on
+  Vercel. Added `ew/railway.Dockerfile` (upstream Dockerfile without `VOLUME`,
+  which Railway rejects) and a script that regenerates it.
+- Created the E&W admin account and a `test.e-w.dev` site. Verified a pageview
+  sent to the live endpoint shows up in the live dashboard.
+
 ## 2026-12-09: E&W build of Plausible CE
 
 - Restyled in the E&W mini app look (Squeeze and slide plugins): neutral greys,
